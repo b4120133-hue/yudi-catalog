@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קטלוג האומנות של יודי</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#140a0d">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="קטלוג יודי">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a collector's art monograph, quiet, formal, gilded.
+   IDEA: a real hardbound book lying open on a dark velvet table; pages turn.
+   PICTURE: the open book itself, centred, with a gold-foiled wine cover.
+   COLOUR and TYPE: wine #4a0f1d + gold foil + ivory paper; Bellefair titles, Frank Ruhl Libre text.
+   LAYOUT: book centred full screen, page-number ribbon on the side, controls below. */
+:root{color-scheme:dark;--table:#140a0d;--wine:#4a0f1d;--wine2:#2a0710;--gold:#c9a44c;--gold2:#f3dc94;--paper:#f7f1e5;--ink:#2b1a14;--soft:#6d5a4c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 40%,#2a1418 0%,var(--table) 70%);color:var(--paper);font:16px/1.6 "Frank Ruhl Libre",Georgia,serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;perspective:2600px}
+.book{position:relative;transition:transform .7s cubic-bezier(.4,.1,.2,1);direction:ltr}
+.leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.25,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(180deg)}
+.single .leaf.flipped{visibility:hidden;transition:transform .9s cubic-bezier(.45,.05,.25,1),visibility 0s .85s}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper);direction:rtl}
+.face.back{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none}
+.face.front::after{background:linear-gradient(to left,rgba(60,30,10,.18),rgba(60,30,10,0) 7%)}
+.face.back::after{background:linear-gradient(to right,rgba(60,30,10,.18),rgba(60,30,10,0) 7%)}
+.paper{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.shadow{position:absolute;inset:0;box-shadow:0 30px 80px rgba(0,0,0,.65),0 6px 18px rgba(0,0,0,.5);pointer-events:none}
+.pg{position:absolute;inset:0;padding:7% 8% 9%;display:flex;flex-direction:column;color:var(--ink)}
+.num{position:absolute;bottom:3.2%;left:0;right:0;text-align:center;font-size:.72em;color:var(--soft);letter-spacing:.05em}
+.num::before,.num::after{content:"";display:inline-block;width:1.6em;height:1px;background:var(--gold);vertical-align:middle;margin:0 .6em}
+h1,h2,h3{font-family:Bellefair,"Frank Ruhl Libre",serif;font-weight:400;margin:0;line-height:1.1;text-wrap:balance}
+/* cover */
+.cover{background:radial-gradient(ellipse at 35% 25%,#6b1a2c,var(--wine) 45%,var(--wine2));color:var(--gold2);align-items:center;justify-content:center;text-align:center;padding:9%}
+.cover .frame{position:absolute;inset:4.5%;border:1px solid rgba(243,220,148,.55);outline:1px solid rgba(243,220,148,.3);outline-offset:-7px}
+.foil{background:linear-gradient(115deg,#9c7a2e 0%,#f6e4a4 22%,#c9a44c 38%,#fff3c4 50%,#b48a36 64%,#f3dc94 80%,#8f6c26 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .kicker{font-size:.95em;letter-spacing:.35em;opacity:.9}
+.cover h1{font-size:2.9em;margin:.35em 0 .2em}
+.cover .sub{font-size:1em;color:#e8cf8a;opacity:.85}
+.cover svg.orn{width:62%;height:auto}
+.cov-t{position:relative;z-index:1;text-shadow:0 2px 14px rgba(20,0,5,.85)}
+.cover h1.foil{filter:drop-shadow(0 3px 10px rgba(20,0,5,.9))}
+.cover img.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* inner */
+.end{background:var(--wine2);align-items:center;justify-content:center;text-align:center;color:#e8cf8a}
+.end p{font-size:1.15em;max-width:16em;margin:0 auto;font-weight:300}
+.about h2{font-size:2.1em;color:var(--wine);margin-bottom:.15em}
+.about .lead{font-size:1.08em;color:var(--soft);margin:0 0 .9em}
+.about p{margin:0 0 .75em;font-size:.98em}
+.about .sig{margin-top:auto;font-family:Bellefair,serif;font-size:1.6em;color:var(--wine)}
+.portrait{width:34%;aspect-ratio:1;border-radius:50%;margin:0 auto 1em;border:2px solid var(--gold);padding:4px;flex:none}
+.portrait>*{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
+.toc h2{font-size:2em;color:var(--wine);text-align:center;margin-bottom:1em}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:.5em;align-items:baseline;padding:.45em 0;cursor:pointer;font-size:1.02em}
+.toc li::after{content:"";order:2;flex:1;border-bottom:1px dotted var(--gold)}
+.toc li span:last-child{order:3;color:var(--soft)}
+.toc li:hover span:first-child{color:var(--wine)}
+/* product */
+.prod{padding:6% 7% 9%}
+.pic{position:relative;flex:0 0 56%;border:1px solid rgba(201,164,76,.6);padding:3.5%;background:#fff;box-shadow:0 8px 20px rgba(60,30,10,.15)}
+.pic>svg,.pic>img{width:100%;height:100%;display:block;object-fit:cover}
+.pic label{position:absolute;bottom:6%;left:6%;font-size:.66em;background:rgba(43,26,20,.72);color:#f3dc94;padding:.25em .7em;border-radius:99px;cursor:pointer;opacity:0;transition:opacity .3s}
+.pic:hover label{opacity:1}
+@media(hover:none){.pic label{opacity:.9}}
+.pic input{display:none}
+.meta{padding-top:5%;display:flex;flex-direction:column}
+.meta .cat{font-size:.72em;color:var(--gold);letter-spacing:.12em}
+.meta h3{font-size:1.75em;color:var(--wine);margin:.15em 0 .35em}
+.meta p{margin:0 0 .5em;font-size:.9em;line-height:1.55}
+.meta .spec{margin-top:auto;font-size:.76em;color:var(--soft);border-top:1px solid rgba(201,164,76,.5);padding-top:.5em;display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap}
+.note{font-size:.66em;color:#9a8574}
+
+/* image-designed pages (GPT) + overlays */
+.pg.img{padding:0;color:#efe3c8;background:#0b1a15}
+.pg.img img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gold{background:linear-gradient(180deg,#fff6cf 0%,#f2d47a 40%,#c8953a 70%,#ffe6a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.85))}
+.img p{text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.ptr{position:absolute;left:9.05%;top:17.4%;width:20.5%;height:17.8%;transform:rotate(-6deg);overflow:hidden;cursor:pointer;background:#0a1210;display:grid;place-items:center}
+.ptr img{width:100%;height:100%;object-fit:cover;display:block}
+.ptr .ph{font-size:.62em;color:#c9a44c;opacity:.8;text-align:center}
+.abt{position:absolute;top:39%;left:10%;right:10%;bottom:22%;display:flex;flex-direction:column}
+.abt .lead{font:700 1.3em/1.3 "Frank Ruhl Libre",serif;margin:0 0 .7em;color:#f0d68a}
+.abt p{margin:0 0 .55em;font-size:.98em;line-height:1.6;font-weight:300}
+.abt .sig{color:#f0d68a;text-shadow:0 2px 6px #000;font:700 1.9em/1 "Frank Ruhl Libre",serif;margin-top:.3em;align-self:flex-start;padding-left:.2em}
+.tc ol{position:absolute;top:31%;left:13%;right:13%;list-style:none;margin:0;padding:0}
+.tc li{display:flex;align-items:baseline;gap:.5em;padding:.55em 0;cursor:pointer}
+.tc li span:first-child{font:700 1.35em/1.2 "Frank Ruhl Libre",serif}
+.tc li i{flex:1;border-bottom:1px dotted rgba(201,164,76,.7)}
+.tc li span:last-child{color:#e6c165;font-size:1.05em}
+.tc li:hover span:first-child{filter:brightness(1.25) drop-shadow(0 2px 3px #000)}
+.tc .note{position:absolute;bottom:20%;left:0;right:0;text-align:center;font-size:.66em;color:#b9a77f}
+.prod .pic{position:absolute;left:15.5%;top:13.1%;width:69%;height:38.8%;padding:0;border:0;background:#0a1210;box-shadow:inset 0 0 18px rgba(0,0,0,.8)}
+.prod .meta{position:absolute;top:63%;left:16%;right:16%;bottom:7.5%;padding:0;text-align:center;align-items:center}
+.prod .meta h3{font:700 2.05em/1.1 "Frank Ruhl Libre",serif;margin:0 0 .2em;color:transparent}
+.prod .meta .cat{font-size:.8em;color:#d9b866;letter-spacing:.06em;margin-bottom:.6em;text-shadow:0 1px 4px #000}
+.prod .meta p{font-size:.86em;line-height:1.55;margin:0 0 .35em;color:#efe3c8;font-weight:300}
+.prod .meta .spec{margin-top:auto;border:0;justify-content:center;color:#d9b866;font-size:.74em;padding:0;text-shadow:0 1px 4px #000}
+.img .num{color:#e6c165;text-shadow:0 1px 4px #000;bottom:2.2%}
+
+/* edit mode */
+.pic label,.ptr input{display:none}
+.tools{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:none;gap:6px;z-index:60;align-items:center;flex-wrap:wrap;justify-content:center;background:rgba(20,8,12,.92);border:1px solid rgba(201,164,76,.5);border-radius:14px;padding:6px 8px;max-width:96vw}
+.edit .tools{display:flex}
+.tools button{height:40px;padding:0 12px;border:1px solid rgba(201,164,76,.45);background:transparent;color:#e8cf8a;border-radius:99px;font:15px "Frank Ruhl Libre",serif;cursor:pointer}
+.tools .pri{background:linear-gradient(135deg,#f3dc94,#b48a36);color:#2a0710;border:0;font-weight:700}
+.tools #msg{font-size:13px;color:#e8cf8a;padding:0 6px}
+.edit #edit{background:linear-gradient(135deg,#f3dc94,#b48a36);color:#2a0710}
+.edit [data-f]{outline:1px dashed rgba(243,220,148,.65);outline-offset:3px;border-radius:3px;cursor:text;min-width:2em;min-height:1em}
+.edit [data-f]:focus{outline:2px solid #f3dc94;background:rgba(0,0,0,.35)}
+.edit .leaf{cursor:default}
+.edit .pic label{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;background:rgba(0,0,0,.35);opacity:1;font-size:.9em;color:#f3dc94;border-radius:0;cursor:pointer;left:0;bottom:0;padding:0}
+.edit .ptr{outline:2px dashed #f3dc94}
+.txt{white-space:pre-line}
+.abt .body{font:300 .98em/1.6 "Frank Ruhl Libre",serif;margin:0;color:#efe3c8;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.seal{position:absolute;height:auto;pointer-events:none;z-index:3;filter:drop-shadow(0 6px 10px rgba(0,0,0,.65))}
+.prod.tall .pic{left:47.1%;top:13.3%;width:40.5%;height:62.6%}
+.prod.tall .meta{top:27%;left:6%;right:59%;bottom:9%}
+.prod.tall .meta h3{font-size:1.65em;white-space:pre-line}
+.prod.tall .meta .cat{display:block;width:100%;text-align:center;letter-spacing:0}
+.prod.tall .meta .spec{flex-direction:column;gap:.2em}
+.prod.tall .meta .spec span:nth-child(2){display:none}
+.gph{position:absolute;overflow:hidden;background:#0a1210;display:grid;place-items:center;box-shadow:inset 0 0 14px rgba(0,0,0,.8)}
+.gph>img{width:100%;height:100%;object-fit:cover;display:block}
+.gph .ph{font-size:.6em;color:#c9a44c;opacity:.7}
+.gph label,.gph input{display:none}
+.edit .gph label{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;background:rgba(0,0,0,.35);color:#f3dc94;font-size:1.2em;cursor:pointer}
+.gstory{position:absolute;left:14%;right:14%;text-align:center}
+.gstory h4{font:700 1.5em/1.2 "Frank Ruhl Libre",serif;margin:0 0 .35em}
+.gstory p{margin:0;font:300 .86em/1.6 "Frank Ruhl Libre",serif;color:#efe3c8;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.pgtools{display:none;position:absolute;top:2.5%;left:4%;right:4%;justify-content:space-between;z-index:5}
+.edit .pgtools{display:flex}
+.pgtools button{font:.62em "Frank Ruhl Libre",serif;background:rgba(20,8,12,.85);color:#f3dc94;border:1px solid rgba(201,164,76,.6);border-radius:99px;padding:.35em .8em;cursor:pointer}
+.pgtools button.warn{background:#7a1020;color:#fff}
+.pdfbtn{position:fixed;left:max(10px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:50;width:58px;height:66px;border-radius:12px;border:0;cursor:pointer;background:linear-gradient(160deg,#f6e4a4,#c9a44c 55%,#8f6c26);color:#2a0710;font:700 13px "Frank Ruhl Libre",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.pdfbtn b{font-size:20px;line-height:1}
+.pdfbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:600px){.pdfbtn{width:44px;height:52px;font-size:11px;top:max(12px,env(safe-area-inset-top));transform:none}.pdfbtn b{font-size:16px}}
+/* ribbon */
+.ribbon{position:fixed;top:50%;right:max(10px,env(safe-area-inset-right));transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;z-index:50;max-height:86vh;overflow-y:auto;scrollbar-width:none}
+.ribbon button{width:38px;height:34px;border:1px solid rgba(201,164,76,.35);background:rgba(40,12,20,.6);color:#e8cf8a;font:500 14px "Frank Ruhl Libre",serif;border-radius:6px;cursor:pointer;transition:.25s;flex:none}
+.ribbon button:hover{background:rgba(201,164,76,.25)}
+.ribbon button.on{background:linear-gradient(135deg,#f3dc94,#b48a36);color:#2a0710;border-color:transparent}
+.ribbon button:focus-visible,.bar button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.bar{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:50;align-items:center}
+.bar button{height:44px;min-width:44px;padding:0 14px;border:1px solid rgba(201,164,76,.4);background:rgba(40,12,20,.7);color:#e8cf8a;border-radius:99px;font:16px "Frank Ruhl Libre",serif;cursor:pointer}
+.bar .where{font-size:14px;white-space:nowrap;color:#c9b07a;min-width:70px;text-align:center}
+@media(max-width:600px){.ribbon button{width:32px;height:30px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.leaf,.book{transition:none}}
+</style>
+</head>
+<body>
+<div class="stage"><div class="book" id="book"></div></div>
+<nav class="ribbon" id="ribbon" aria-label="מספרי עמודים"></nav>
+<div class="bar">
+  <button id="next" aria-label="עמוד הבא">‹</button>
+  <span class="where" id="where"></span>
+  <button id="prev" aria-label="עמוד קודם">›</button>
+  <button id="fs" aria-label="מסך מלא">⛶</button>
+  <button id="edit" hidden aria-label="עריכה">✎ עריכה</button>
+  <button id="install" hidden aria-label="התקנה כאפליקציה">💻 התקנה כאפליקציה</button>
+</div>
+<button id="pdf" class="pdfbtn" aria-label="הורדת PDF להדפסה"><b>⬇</b><span>PDF</span></button>
+<div class="tools" id="tools"><button id="add">＋ יצירה חדשה</button><button id="undo">ביטול שינויים</button><button id="save" class="pri">✓ שמירה</button><span id="msg"></span></div>
+<script id="bookdata" type="application/json">
+{
+ "artist": "יודי",
+ "about": {
+  "lead": "אומנות שנולדת מהידיים, מהלב ומהשקט שבין לבין.",
+  "body": "שמי יודי. מאז שאני זוכר את עצמי חיפשתי דרך לספר סיפורים בלי מילים — בצבע, בחומר, בקו.\n\nכל יצירה בקטלוג הזה נעשתה בעבודת יד, לאט ובסבלנות, מחומרים שבחרתי בקפידה. אין שתיים זהות.\n\nאני מאמין שאומנות צריכה לחיות בבית, לא רק בגלריה — להיות חלק מהיום־יום ולהביא איתה רגע של יופי.\n\nמוזמנים לדפדף, להתאהב, ולקחת חתיכה ממני הביתה.",
+  "img": ""
+ },
+ "note": "טקסטים ותמונות לדוגמה, יוחלפו ביצירות שלך",
+ "products": [
+  {
+   "cat": "פרספקס מודפס בשכבות · גרפיקה אומנותית",
+   "title": "החנוכיה של שלובות",
+   "text": "חנוכיה שנוצרה לבקשת ארגון \"שלובות\", להדלקת נר חנוכה אצל ראש עיריית ירושלים.\nבתוך הקנים שובצו הציורים הצבעוניים שציירו בנות הארגון על קרטון, חתוכים בצורה צורנית, בין שכבות פרספקס מודפס שיוצרות עומק.",
+   "size": "גובה 80 ס״מ",
+   "ed": "יצירה ייחודית בהזמנה",
+   "img": "shl-color-clean.jpg",
+   "pal": [
+    "#7a1e2c",
+    "#d9a441",
+    "#f2d68b",
+    "#3b1020"
+   ],
+   "galleries": [
+    {
+     "img": [
+      "shl-color-left.jpg",
+      "shl-main.jpg",
+      "shl-lion.jpg",
+      "shl-base.jpg"
+     ],
+     "title": "",
+     "story": "ארגון \"שלובות\" מלווה למעלה מ־150 בוגרות עם תסמונת דאון לאורך כל השנה. לקראת הדלקת נר חנוכה אצל ראש עיריית ירושלים, התבקשתי ליצור חנוכיה שתשלב את יצירות הבנות.\nאת הציורים שלהן חתכתי ושילבתי בתוך הקנים, בין שכבות של פרספקס מודפס."
+    }
+   ]
+  },
+  {
+   "cat": "הדפס תלת־ממד · עץ בוצ'ר במהגוני · פרספקס",
+   "title": "נרתיק למגילת אסתר\nמגדל המים",
+   "text": "נרתיק למגילת אסתר בדמות מגדל המים, סמל העיר נתיבות.\nנוצר לבקשת המועצה הדתית, כמתנה לראש העיר בחגיגות 70 שנה לעיר ו־70 שנה להולדתו.",
+   "size": "גובה 80 ס״מ · 32×32 ס״מ",
+   "ed": "יצירה ייחודית בהזמנה",
+   "img": "mt-main.jpg",
+   "pal": [
+    "#3b1020",
+    "#d9a441",
+    "#f2d68b",
+    "#2a0710"
+   ],
+   "galleries": [
+    {
+     "img": [
+      "mt-render-box.jpg",
+      "mt-tower.jpg",
+      "mt-render.jpg",
+      "mt-workshop.jpg"
+     ],
+     "title": "מהרעיון ליצירה",
+     "story": "הכול התחיל בצילום של מגדל המים. ממנו בניתי הדמיה של הנרתיק, ובהמשך, לבקשת המועצה, גם הדמיה של ארגז עץ שבתוכו יעמוד.\nמשם, מההדמיה אל השולחן בסדנה, ועד היצירה המוגמרת."
+    },
+    {
+     "img": [
+      "mt-ring.jpg",
+      "mt-top.jpg",
+      "mt-hinge.jpg",
+      "mt-side.jpg"
+     ],
+     "title": "פרטי העבודה",
+     "story": "הנרתיק מודפס בתלת־ממד. הארגז בנוי מעץ בוצ'ר צבוע במהגוני, עם פרספקס שקוף בדלת ובדפנות, פינות וצירים מוזהבים.\nבתוך הארגז, מחזיקים מלמעלה ומלמטה תופסים את המגילה כך שלא תזוז."
+    }
+   ],
+   "layout": "tall"
+  },
+  {
+   "cat": "ציור שמן על קנבס",
+   "title": "זהב של שקיעה",
+   "text": "ציור שמן בשכבות עבות, בטכניקת אימפסטו, שנבנה לאורך שלושה שבועות.\nהשכבות נמרחות בסכין ציור ומשאירות מרקם שתופס את האור באופן שונה בכל שעה ביום.",
+   "size": "80×60 ס״מ",
+   "ed": "מקור יחיד",
+   "img": "",
+   "pal": [
+    "#7a1e2c",
+    "#d9a441",
+    "#f2d68b",
+    "#3b1020"
+   ]
+  },
+  {
+   "cat": "פסל קרמיקה",
+   "title": "נשימה",
+   "text": "פסל קרמיקה שנבנה ביד בטכניקת חוליות, ללא אובניים.\nנשרף פעמיים בתנור בחום של 1,200 מעלות וגומר בזיגוג מט בגוון אדמה.",
+   "size": "גובה 42 ס״מ",
+   "ed": "מקור יחיד",
+   "img": "",
+   "pal": [
+    "#5b3a2e",
+    "#c08a5b",
+    "#ead5b8",
+    "#2b1a14"
+   ]
+  },
+  {
+   "cat": "אקוורל על נייר כותנה",
+   "title": "גן בבוקר",
+   "text": "אקוורל עדין על נייר כותנה 300 גרם, בהשראת גינה ביום הראשון של האביב.\nהצבע מונח רטוב על רטוב, כך שהגוונים נפגשים ונבלעים זה בזה.",
+   "size": "50×35 ס״מ",
+   "ed": "מקור יחיד",
+   "img": "",
+   "pal": [
+    "#2f5d50",
+    "#9cc3a5",
+    "#f1e6c8",
+    "#c2577a"
+   ]
+  },
+  {
+   "cat": "עבודת זהב ושרף",
+   "title": "נהר אור",
+   "text": "שרף אפוקסי שקוף שנוצק בשכבות על עץ אלון, עם עלי זהב 24 קראט.\nכל שכבה מתייבשת יומיים לפני הבאה — זה מה שנותן לה את העומק.",
+   "size": "100×40 ס״מ",
+   "ed": "מקור יחיד",
+   "img": "",
+   "pal": [
+    "#0f2d3a",
+    "#1f6b7a",
+    "#e8c66a",
+    "#f7f1e5"
+   ]
+  },
+  {
+   "cat": "הדפס אמנותי חתום",
+   "title": "קווים של עיר",
+   "text": "הדפס ג׳יקלה על נייר ארכיוני, מתוך רישום דיו מקורי.\nכל עותק ממוספר וחתום ביד.",
+   "size": "70×50 ס״מ",
+   "ed": "מהדורה של 30",
+   "img": "",
+   "pal": [
+    "#1c1c1c",
+    "#6e6e6e",
+    "#d8d2c4",
+    "#a3242f"
+   ]
+  },
+  {
+   "cat": "ציור אקריליק",
+   "title": "לב פתוח",
+   "text": "אקריליק ועלי זהב על קנבס, בצבעים עזים ובתנועה חופשית של המכחול.\nנוצר ברצף אחד של לילה, בהשראת מוזיקה.",
+   "size": "60×60 ס״מ",
+   "ed": "מקור יחיד",
+   "img": "",
+   "pal": [
+    "#8c1c3a",
+    "#e0604f",
+    "#f4c95d",
+    "#2a0710"
+   ]
+  }
+ ]
+}
+</script>
+<script>
+{
+const DATA=JSON.parse(document.getElementById("bookdata").textContent);
+DATA.products.forEach(p=>{if(Array.isArray(p.gallery)){p.galleries=[{img:p.gallery,title:"",story:p.story||""}];delete p.gallery;delete p.story}});
+const SAVED=JSON.stringify(DATA);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>typeof u==="string"&&/^(data:image\/|\/_blob\/|https:\/\/|[\w.-]+\.(webp|png|jpe?g)$)/.test(u)?u:"";
+const PALS=[["#7a1e2c","#d9a441","#f2d68b","#3b1020"],["#5b3a2e","#c08a5b","#ead5b8","#2b1a14"],["#2f5d50","#9cc3a5","#f1e6c8","#c2577a"],["#0f2d3a","#1f6b7a","#e8c66a","#f7f1e5"]];
+
+function art(p,i){const[a,b,c,d]=(p.pal&&p.pal.length===4?p.pal:PALS[i%4]).map(x=>/^#[0-9a-f]{3,8}$/i.test(x)?x:"#333");const v=i%3;
+  const shapes=v===0?`<circle cx="150" cy="120" r="70" fill="${c}" opacity=".9"/><path d="M0 230 Q80 170 150 210 T300 190 V300 H0Z" fill="${a}"/><path d="M0 260 Q100 220 180 250 T300 240 V300 H0Z" fill="${d}" opacity=".85"/>`
+  :v===1?`<ellipse cx="150" cy="160" rx="62" ry="105" fill="${b}"/><ellipse cx="135" cy="140" rx="22" ry="70" fill="${c}" opacity=".55"/><rect x="40" y="262" width="220" height="14" rx="7" fill="${d}" opacity=".5"/>`
+  :`<path d="M-10 90 C60 40 120 160 190 100 S290 60 320 120 V300 H-10Z" fill="${b}" opacity=".85"/><path d="M-10 170 C70 120 140 230 210 170 S300 150 320 190 V300 H-10Z" fill="${c}" opacity=".9"/><circle cx="230" cy="70" r="26" fill="${d}"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs><rect width="300" height="300" fill="url(#g${i})"/>${shapes}</svg>`}
+
+/* ---------- pages from DATA ---------- */
+let pages=[];
+const FIRST=3; // index of first artwork page
+const GT=62; // top of the story text on the gallery page, %
+const GF=[[12.4,12.7,22.9,19.7],[9.4,39.5,28.6,13.2],[47.6,13.5,16.4,37.0],[74.1,13.5,16.7,37.0]]; // gallery frames [left,top,width,height] in % of page
+const SEALS={prod:[6,39,21,-10],prodT:[34.5,70,17,-10],cv:[41.5,62,17,0],bk:[41.5,58,17,0],cn:[4,85.5,11,-8]};
+const SEAL=k=>`<img class="seal" src="seal.webp" alt="" style="left:${SEALS[k][0]}%;top:${SEALS[k][1]}%;width:${SEALS[k][2]}%;transform:rotate(${SEALS[k][3]}deg)">`;
+function makePages(){
+  const P=DATA.products,ab=DATA.about,n=P.length,idx=[];
+  pages=[];
+  pages.push({cls:"img",html:`<img class="bg" src="cover2.webp" alt="קטלוג האומנות של יודי">${SEAL("cv")}`,nonum:1,seal:"cv"});
+  const pi=safeUrl(ab.img);
+  pages.push({cls:"img about",seal:"cn",html:`<img class="bg" src="about.webp" alt=""><label class="ptr" data-img="about">${pi?`<img src="${esc(pi)}" alt="">`:`<span class="ph">תמונה שלך</span>`}<input type="file" accept="image/*"></label><div class="abt"><p class="lead" data-f="about.lead">${esc(ab.lead)}</p><div class="body txt" data-f="about.body">${esc(ab.body)}</div><div class="sig" data-f="artist">${esc(DATA.artist)}</div></div>${SEAL("cn")}`});
+  const toc={cls:"img tc",seal:"cn",html:""};pages.push(toc);
+  P.forEach((p,i)=>{const im=safeUrl(p.img),G=p.galleries||[];
+    idx[i]=pages.length;
+    const T=p.layout==="tall";
+    pages.push({cls:"img prod"+(T?" tall":""),kind:"prod",pi:i,tall:T,seal:T?"prodT":"prod",html:`<img class="bg" src="${T?"art-tall.webp":"art.webp"}" alt=""><div class="pgtools"><button data-act="addafter" data-i="${i}">＋ יצירה אחרי זו</button><button data-act="addgal" data-i="${i}">＋ עמוד תמונות</button><button data-act="del" data-i="${i}">🗑 מחיקה</button></div><div class="pic" data-img="p${i}">${im?`<img src="${esc(im)}" alt="${esc(p.title)}">`:art(p,i)}<label>📷 החלפת תמונה<input type="file" accept="image/*"></label></div>${SEAL(T?"prodT":"prod")}<div class="meta"><h3 class="gold" data-f="p.${i}.title">${esc(p.title)}</h3><span class="cat" data-f="p.${i}.cat">${esc(p.cat)}</span><p class="txt" data-f="p.${i}.text">${esc(p.text)}</p><div class="spec"><span data-f="p.${i}.size">${esc(p.size)}</span><span>✦</span><span data-f="p.${i}.ed">${esc(p.ed)}</span></div></div>`});
+    G.forEach((g,gi)=>{const imgs=g.img||[];
+      pages.push({cls:"img gal",kind:"gal",pi:i,gi,seal:"cn",html:`<img class="bg" src="gallery.webp" alt=""><div class="pgtools"><span></span><button data-act="delgal" data-i="${i}" data-g="${gi}">🗑 הסרת עמוד התמונות</button></div>${GF.map((f,k)=>{const u=safeUrl(imgs[k]);return `<div class="gph" style="left:${f[0]}%;top:${f[1]}%;width:${f[2]}%;height:${f[3]}%" data-img="g${i}.${gi}.${k}">${u?`<img src="${esc(u)}" alt="">`:`<span class="ph">תמונה ${k+1}</span>`}<label>📷<input type="file" accept="image/*"></label></div>`}).join("")}<div class="gstory" style="top:${GT}%"><h4 class="gold" data-f="p.${i}.g.${gi}.title">${esc(g.title||p.title)}</h4><p class="txt" data-f="p.${i}.g.${gi}.story">${esc(g.story||"")}</p></div>${SEAL("cn")}`});
+    });
+  });
+  toc.html=`<img class="bg" src="toc.webp" alt=""><ol style="font-size:${Math.min(1,6.5/Math.max(n,1)).toFixed(3)}em">${P.map((p,i)=>`<li data-go="${idx[i]}"><span class="gold" data-t="${i}">${esc(p.title)}</span><i></i><span>${idx[i]+1}</span></li>`).join("")}</ol>${DATA.note?`<p class="note" data-f="note">${esc(DATA.note)}</p>`:""}${SEAL("cn")}`;
+  toc.idx=idx;
+  if(pages.length%2===0)pages.push({cls:"img",html:`<img class="bg" src="toc.webp" alt="" style="object-position:bottom">`,nonum:1,filler:1});
+  pages.push({cls:"img",html:`<img class="bg" src="back.webp" alt="תודה שדפדפתם">${SEAL("bk")}`,nonum:1,seal:"bk"});
+}
+const prodPage=i=>pages.findIndex(x=>x.kind==="prod"&&x.pi===i);
+function getF(k){const a=k.split(".");if(a[0]==="p"&&a[2]==="g")return DATA.products[+a[1]].galleries[+a[3]][a[4]];if(a[0]==="p")return DATA.products[+a[1]][a[2]];if(a[0]==="about")return DATA.about[a[1]];return DATA[a[0]]}
+function setF(k,v){const a=k.split(".");if(a[0]==="p"&&a[2]==="g")DATA.products[+a[1]].galleries[+a[3]][a[4]]=v;else if(a[0]==="p")DATA.products[+a[1]][a[2]]=v;else if(a[0]==="about")DATA.about[a[1]]=v;else DATA[a[0]]=v}
+
+/* ---------- book engine ---------- */
+const book=document.getElementById("book"),ribbon=document.getElementById("ribbon"),where=document.getElementById("where");
+let spread=true,W=0,H=0,leaves=[],flipped=0,cur=0,busy=null,editing=false;
+function faceHtml(p,i){return p?`<div class="pg ${p.cls}">${p.html}</div>${p.nonum?"":`<div class="num">${i+1}</div>`}`:`<div class="pg" style="background:#0b1a15"></div>`}
+function layout(){
+  const vw=innerWidth,vh=innerHeight,ratio=2/3;
+  H=Math.min(vh*.84,1100);W=H*ratio;
+  spread=vw>=W*2+120;
+  if(!spread){W=Math.min(vw-64,W);H=W/ratio}
+  book.classList.toggle("single",!spread);
+  book.style.width=(spread?W*2:W)+"px";book.style.height=H+"px";
+  book.style.fontSize=Math.max(9,W/27)+"px";
+  build();
+}
+function build(){
+  makePages();
+  book.innerHTML="";leaves=[];
+  const n=spread?pages.length/2:pages.length;
+  for(let k=0;k<n;k++){
+    const fi=spread?2*k:k,bi=spread?2*k+1:-1;
+    const el=document.createElement("div");el.className="leaf";
+    el.style.width=W+"px";el.style.left="0";el.style.transformOrigin="right center";
+    el.innerHTML=`<div class="face front">${faceHtml(pages[fi],fi)}<div class="shadow"></div></div><div class="face back">${bi>=0?faceHtml(pages[bi],bi):faceHtml(null)}</div>`;
+    el.addEventListener("click",e=>{if(editing||e.target.closest("label,input,[data-go],button"))return;el.classList.contains("flipped")?step(-1):step(1)});
+    book.appendChild(el);leaves.push(el);
+  }
+  book.querySelectorAll("[data-go]").forEach(li=>li.onclick=e=>{if(editing)return;e.stopPropagation();go(+li.dataset.go)});
+  book.querySelectorAll("[data-img] input").forEach(inp=>inp.onchange=()=>pickImg(inp));
+  book.querySelectorAll(".ptr").forEach(l=>l.addEventListener("click",e=>{if(!editing)e.preventDefault()}));
+  book.querySelectorAll("[data-act]").forEach(b=>b.onclick=e=>{e.stopPropagation();pageAct(b)});
+  book.querySelectorAll("[data-f]").forEach(el=>{
+    if(editing){try{el.contentEditable="plaintext-only"}catch(e){el.contentEditable="true"}if(el.contentEditable!=="plaintext-only")el.contentEditable="true"}
+    el.addEventListener("input",()=>{const k=el.dataset.f,v=el.innerText.replace(/\n{3,}/g,"\n\n").trim();setF(k,v);
+      const m=k.match(/^p\.(\d+)\.title$/);if(m)book.querySelectorAll(`[data-t="${m[1]}"]`).forEach(t=>t.textContent=v);
+      dirty()});
+  });
+  flipped=Math.min(spread?Math.ceil(cur/2):cur,leaves.length);
+  leaves.forEach((l,k)=>{l.style.transition="none";l.classList.toggle("flipped",k<flipped)});
+  zs();void book.offsetWidth;leaves.forEach(l=>l.style.transition="");
+  ribbonBuild();update();
+}
+function zs(){leaves.forEach((l,k)=>l.style.zIndex=k<flipped?k+1:leaves.length*2-k)}
+function update(){
+  cur=spread?Math.max(0,Math.min(pages.length-1,flipped*2-(flipped>0?1:0))):flipped;
+  let tx=spread?0:-24;if(spread){if(flipped===0)tx=W/2;else if(flipped===leaves.length)tx=-W/2}
+  book.style.transform=`translateX(${tx}px)`;
+  const vis=spread?[flipped*2-1,flipped*2]:[flipped];
+  ribbon.querySelectorAll("button").forEach(b=>b.classList.toggle("on",vis.includes(+b.dataset.p)));
+  where.textContent=spread?(flipped===0?"שער":flipped===leaves.length?"סוף":`${flipped*2}–${flipped*2+1}`):(flipped===0?"שער":`עמוד ${flipped+1} מתוך ${pages.length}`);
+  const on=ribbon.querySelector(".on");on&&on.scrollIntoView({block:"nearest"});
+}
+function setFlip(n){
+  n=Math.max(0,Math.min(leaves.length,n));if(n===flipped)return;
+  const k=n>flipped?flipped:flipped-1;const l=leaves[k];
+  l.style.zIndex=999;l.classList.toggle("flipped",n>flipped);flipped=n;update();
+  clearTimeout(l._t);l._t=setTimeout(zs,900);
+}
+function step(d){clearInterval(busy);setFlip(flipped+d)}
+function go(p){
+  const target=spread?Math.ceil(p/2):p;clearInterval(busy);
+  busy=setInterval(()=>{if(flipped===target){clearInterval(busy);return}setFlip(flipped+(target>flipped?1:-1))},140);
+}
+function ribbonBuild(){
+  ribbon.innerHTML=pages.map((p,i)=>`<button data-p="${i}" aria-label="עמוד ${i+1}">${i===0?"✦":i+1}</button>`).join("");
+  ribbon.querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.p));
+}
+
+/* ---------- editing ---------- */
+const msg=document.getElementById("msg");
+let caps={},isDirty=false;
+(function tryCaps(t){if(window.claude&&window.claude.use){["artifact","assets","downloads","desktop"].forEach(n=>window.claude.use(n).then(v=>{caps[n]=v;if(n==="desktop")setupDesktop(v);if(n==="artifact"&&v)document.getElementById("edit").hidden=false}).catch(()=>{}))}else if(t<40)setTimeout(()=>tryCaps(t+1),250)})(0);
+async function setupDesktop(d){
+  if(!d)return;
+  if(d.app&&d.window){ // running as the installed app
+    try{const im=await loadImage("seal.webp"),c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");
+      const g=x.createLinearGradient(0,0,256,256);g.addColorStop(0,"#4a0f1d");g.addColorStop(1,"#0b1a15");x.fillStyle=g;x.beginPath();x.roundRect(0,0,256,256,48);x.fill();
+      x.drawImage(im,18,14,220,220);await d.app.dock.setIcon(c.toDataURL("image/png"))}catch(e){}
+    d.window.setOptions({width:1440,height:960,minWidth:420,minHeight:600,backgroundColor:"#140a0d"}).catch(()=>{});
+    return;
+  }
+  try{if(await d.install?.state()==="available"){const b=document.getElementById("install");b.hidden=false;
+    b.onclick=async()=>{try{const r=await d.install.request();if(r==="installed")b.hidden=true}catch(e){}}}}catch(e){}
+}
+function say(t){msg.textContent=t}
+function dirty(){isDirty=true;say("יש שינויים שלא נשמרו")}
+function setEdit(on){editing=on;document.body.classList.toggle("edit",on);build();say(on?(isDirty?"יש שינויים שלא נשמרו":"לחץ על כל טקסט כדי לשנות אותו"):"")}
+document.getElementById("edit").onclick=()=>setEdit(!editing);
+document.getElementById("add").onclick=()=>addAfter(DATA.products.length-1);
+document.getElementById("undo").onclick=()=>{const d=JSON.parse(SAVED);Object.keys(DATA).forEach(k=>delete DATA[k]);Object.assign(DATA,d);isDirty=false;build();say("השינויים בוטלו")};
+function addAfter(i){
+  DATA.products.splice(i+1,0,{cat:"סוג היצירה",title:"שם היצירה",text:"כמה מילים על היצירה, על מה שעומד מאחוריה ועל איך היא נוצרה.",size:"גודל",ed:"מקור יחיד",img:"",pal:PALS[(i+1)%4]});
+  dirty();build();const t=prodPage(i+1);cur=t;build();go(t);
+}
+function pageAct(b){
+  const i=+b.dataset.i;
+  if(b.dataset.act==="addafter")return addAfter(i);
+  if(b.dataset.act==="addgal"){const G=DATA.products[i].galleries||(DATA.products[i].galleries=[]);G.push({img:[],title:"",story:"כמה מילים על התמונות בעמוד הזה."});dirty();build();return go(prodPage(i)+G.length)}
+  if(b.dataset.act==="delgal"){if(!b.classList.contains("warn")){b.classList.add("warn");b.textContent="לחץ שוב להסרה";return}DATA.products[i].galleries.splice(+b.dataset.g,1);dirty();build();return}
+  if(!b.classList.contains("warn")){b.classList.add("warn");b.textContent="לחץ שוב למחיקה";setTimeout(()=>{if(b.isConnected){b.classList.remove("warn");b.textContent="🗑 מחיקה"}},3000);return}
+  DATA.products.splice(i,1);dirty();cur=Math.min(cur,pages.length-2);build();
+}
+async function pickImg(inp){
+  const f=inp.files[0];if(!f)return;const key=inp.closest("[data-img]").dataset.img;
+  say("מעלה תמונה…");
+  try{
+    const blob=await shrink(f,1600,.86);let url="";
+    if(caps.assets){try{url=(await caps.assets.upload(blob)).url}catch(e){url=""}}
+    if(!url)url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)});
+    if(key==="about")DATA.about.img=url;else if(key[0]==="g"){const[pi,gi,k]=key.slice(1).split(".").map(Number);const g=DATA.products[pi].galleries[gi];(g.img||(g.img=[]))[k]=url}else DATA.products[+key.slice(1)].img=url;
+    dirty();build();
+  }catch(e){say("לא הצלחתי לטעון את התמונה")}
+}
+function shrink(file,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),"image/jpeg",q)};im.onerror=rej;im.src=u})}
+document.getElementById("save").onclick=async()=>{
+  if(!caps.artifact){say("השמירה עובדת רק כשהקטלוג פתוח ב-Claude");return}
+  say("שומר…");
+  try{
+    let src="";
+    for(const u of ["index.html",location.href.split("#")[0]]){try{const r=await fetch(u,{cache:"no-store"});if(r.ok){const t=await r.text();if(t.includes('id="bookdata"')){src=t;break}}}catch(e){}}
+    if(!src)throw new Error("src");
+    const json=JSON.stringify(DATA,null,1).replace(/</g,"\\u003c");
+    const html=src.replace(/(<script id="bookdata" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+"\n"+json+"\n"+b);
+    isDirty=false;
+    await caps.artifact.publish(html);
+    say("נשמר ✓");
+  }catch(e){isDirty=true;say(e&&e.code==="conflict"?"מישהו שמר בינתיים, נסה שוב":e&&/not_(granted|writer)/.test(e.code||"")?"אין הרשאת עריכה":"השמירה נכשלה, נסה שוב")}
+};
+addEventListener("beforeunload",e=>{if(isDirty){e.preventDefault();e.returnValue=""}});
+
+/* ---------- PDF (drawn fresh from the current content) ---------- */
+const CW=1200,CH=1800,EM=CW/27;
+const imgCache={};
+function loadImage(src){return imgCache[src]||(imgCache[src]=new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src}))}
+function svgImage(svg){return loadImage("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg))}
+function cover(ctx,im,x,y,w,h){const s=Math.max(w/im.width,h/im.height),sw=w/s,sh=h/s;ctx.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h)}
+function wrap(ctx,text,maxW){const out=[];String(text||"").split("\n").forEach(par=>{if(!par.trim()){out.push("");return}let line="";par.split(/\s+/).forEach(w=>{const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t});if(line)out.push(line)});return out}
+function goldFill(ctx,y,size){const g=ctx.createLinearGradient(0,y-size*.85,0,y+size*.15);g.addColorStop(0,"#fff6cf");g.addColorStop(.4,"#f2d47a");g.addColorStop(.7,"#c8953a");g.addColorStop(1,"#ffe6a0");return g}
+function shadow(ctx,b){ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=b;ctx.shadowOffsetY=b/4}
+function textBlock(ctx,lines,x,y,lh,align){ctx.textAlign=align;lines.forEach(l=>{if(l===""){y+=lh*.45;return}ctx.fillText(l,x,y);y+=lh});return y}
+async function drawPage(i){
+  const c=document.createElement("canvas");c.width=CW;c.height=CH;const ctx=c.getContext("2d");ctx.direction="rtl";
+  const p=pages[i];const bgm=p.html.match(/class="bg" src="([^"]+)"/);ctx.fillStyle="#0b1a15";ctx.fillRect(0,0,CW,CH);
+  if(bgm)cover(ctx,await loadImage(bgm[1]),0,0,CW,CH);
+  const F=(w,s)=>`${w} ${s}px "Frank Ruhl Libre", serif`;
+  if(p.cls.includes("about")){
+    const ab=DATA.about,u=safeUrl(ab.img);
+    if(u){const fw=CW*.205,fh=CH*.178,cx=CW*(.0905+.1025),cy=CH*(.174+.089);ctx.save();ctx.translate(cx,cy);ctx.rotate(-6*Math.PI/180);ctx.beginPath();ctx.rect(-fw/2,-fh/2,fw,fh);ctx.clip();cover(ctx,await loadImage(u),-fw/2,-fh/2,fw,fh);ctx.restore()}
+    const R=CW*.9,mw=CW*.8;let y=CH*.39+EM*1.3;
+    shadow(ctx,8);ctx.font=F(700,EM*1.3);ctx.fillStyle="#f0d68a";y=textBlock(ctx,wrap(ctx,ab.lead,mw),R,y,EM*1.7,"right")+EM*.5;
+    ctx.font=F(300,EM*.98);ctx.fillStyle="#efe3c8";y=textBlock(ctx,wrap(ctx,ab.body,mw),R,y,EM*1.57,"right")+EM*.6;
+    ctx.font=F(700,EM*1.9);ctx.fillStyle="#f0d68a";ctx.textAlign="left";ctx.fillText(DATA.artist||"",CW*.1,Math.min(y+EM*1.2,CH*.9));
+  }else if(p.cls.includes("tc")){
+    const n=DATA.products.length,sc=Math.min(1,6.5/Math.max(n,1)),R=CW*.87,L=CW*.13;let y=CH*.31+EM*1.6*sc;
+    DATA.products.forEach((pr,k)=>{shadow(ctx,6);ctx.font=F(700,EM*1.35*sc);const tw=ctx.measureText(pr.title).width;ctx.fillStyle=goldFill(ctx,y,EM*1.35*sc);ctx.textAlign="right";ctx.fillText(pr.title,R,y);
+      ctx.font=F(400,EM*1.05*sc);ctx.fillStyle="#e6c165";ctx.textAlign="left";const ns=String((p.idx?p.idx[k]:FIRST+k)+1);ctx.fillText(ns,L,y);const nw=ctx.measureText(ns).width;
+      ctx.shadowBlur=0;ctx.strokeStyle="rgba(201,164,76,.7)";ctx.setLineDash([2,6]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L+nw+EM*.4,y);ctx.lineTo(R-tw-EM*.4,y);ctx.stroke();ctx.setLineDash([]);
+      y+=EM*2.35*sc});
+  }else if(p.cls.includes("prod")){
+    const k=p.pi,pr=DATA.products[k],u=safeUrl(pr.img);
+    const T=p.tall,fx=T?CW*.471:CW*.155,fy=T?CH*.133:CH*.131,fw=T?CW*.405:CW*.69,fh=T?CH*.626:CH*.388;
+    cover(ctx,u?await loadImage(u):await svgImage(art(pr,k)),fx,fy,fw,fh);
+    const X=T?CW*.235:CW/2,mw=T?CW*.33:CW*.68,ts=T?1.65:2.05;let y=(T?CH*.27:CH*.63)+EM*ts;
+    shadow(ctx,8);ctx.font=F(700,EM*ts);ctx.fillStyle=goldFill(ctx,y,EM*ts);y=textBlock(ctx,wrap(ctx,pr.title,mw),X,y,EM*ts*1.12,"center");
+    ctx.font=F(400,EM*.8);ctx.fillStyle="#d9b866";y=textBlock(ctx,wrap(ctx,pr.cat||"",mw),X,y+EM*.1,EM*1.3,"center")+EM*.2;
+    ctx.font=F(300,EM*.86);ctx.fillStyle="#efe3c8";y=textBlock(ctx,wrap(ctx,pr.text,mw),X,y,EM*1.35,"center");
+    ctx.font=F(400,EM*.74);ctx.fillStyle="#d9b866";ctx.textAlign="center";if(T){ctx.fillText(pr.size||"",X,CH*.86);ctx.fillText(pr.ed||"",X,CH*.89)}else ctx.fillText(`${pr.size||""}   ✦   ${pr.ed||""}`,X,CH*.915);
+  }
+  else if(p.kind==="gal"){
+    const pr=DATA.products[p.pi],gg=pr.galleries[p.gi],g=gg.img||[];
+    for(let k=0;k<GF.length;k++){const u=safeUrl(g[k]);if(!u)continue;const f=GF[k];cover(ctx,await loadImage(u),CW*f[0]/100,CH*f[1]/100,CW*f[2]/100,CH*f[3]/100)}
+    const X=CW/2,mw=CW*.7;let y=CH*GT/100+EM*1.6;
+    shadow(ctx,8);ctx.font=F(700,EM*1.5);ctx.fillStyle=goldFill(ctx,y,EM*1.5);ctx.textAlign="center";ctx.fillText(gg.title||pr.title,X,y);y+=EM*1.2;
+    ctx.font=F(300,EM*.86);ctx.fillStyle="#efe3c8";textBlock(ctx,wrap(ctx,gg.story||"",mw),X,y+EM*.3,EM*1.4,"center");
+  }
+  if(p.seal){const S=SEALS[p.seal],sl=await loadImage("seal.webp"),sw=CW*S[2]/100;ctx.save();ctx.translate(CW*S[0]/100+sw/2,CH*S[1]/100+sw/2);ctx.rotate(S[3]*Math.PI/180);ctx.shadowColor="rgba(0,0,0,.65)";ctx.shadowBlur=14;ctx.shadowOffsetY=6;ctx.drawImage(sl,-sw/2,-sw/2,sw,sw);ctx.restore()}
+  if(!p.nonum){ctx.shadowBlur=4;ctx.font=F(400,EM*.72);ctx.fillStyle="#e6c165";ctx.textAlign="center";ctx.fillText(`—  ${i+1}  —`,CW/2,CH*.975)}
+  return c;
+}
+function loadJsPDF(){return window.jspdf?Promise.resolve(window.jspdf):new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=()=>res(window.jspdf);s.onerror=rej;document.head.appendChild(s)})}
+const pdfBtn=document.getElementById("pdf"),pdfLbl=pdfBtn.querySelector("span");
+let pdfBlob=null;
+pdfBtn.onclick=async()=>{
+  if(pdfBtn.dataset.busy)return;
+  if(pdfBlob&&pdfBtn.dataset.ready){return savePdf()}
+  pdfBtn.dataset.busy=1;pdfLbl.textContent="מכין…";
+  try{
+    await Promise.all(["700 40px \"Frank Ruhl Libre\"","300 40px \"Frank Ruhl Libre\"","400 40px \"Frank Ruhl Libre\""].map(f=>document.fonts.load(f,"אב")));
+    const {jsPDF}=await loadJsPDF();
+    const doc=new jsPDF({unit:"mm",format:[148,222],compress:true});
+    for(let i=0;i<pages.length;i++){
+      if(pages[i].filler)continue;
+      pdfLbl.textContent=`${i+1}/${pages.length}`;
+      const c=await drawPage(i);if(i>0)doc.addPage([148,222]);
+      doc.addImage(c.toDataURL("image/jpeg",.9),"JPEG",0,0,148,222);
+    }
+    pdfBlob=doc.output("blob");pdfBtn.dataset.ready=1;pdfLbl.textContent="הורדה";
+    await savePdf();
+  }catch(e){pdfLbl.textContent="שגיאה"}
+  delete pdfBtn.dataset.busy;
+};
+async function savePdf(){
+  const dl=caps.downloads;
+  if(!dl){try{const u=URL.createObjectURL(pdfBlob),a=document.createElement("a");a.href=u;a.download="קטלוג האומנות של יודי.pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);pdfLbl.textContent="PDF";delete pdfBtn.dataset.ready;pdfBlob=null}catch(e){pdfLbl.textContent="שגיאה"}return}
+  try{await dl.save({filename:"קטלוג האומנות של יודי.pdf",data:pdfBlob});pdfLbl.textContent="PDF";delete pdfBtn.dataset.ready;pdfBlob=null}
+  catch(e){pdfLbl.textContent=e&&e.code==="declined"?"PDF":"הורדה"; if(e&&e.code==="declined"){delete pdfBtn.dataset.ready;pdfBlob=null}}
+}
+
+/* ---------- installable web app (outside Claude) ---------- */
+let deferredInstall=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;const b=document.getElementById("install");b.hidden=false;
+  b.onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(_){}deferredInstall=null;b.hidden=true}});
+addEventListener("appinstalled",()=>{document.getElementById("install").hidden=true});
+try{if("serviceWorker" in navigator&&location.protocol==="https:"&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+/* ---------- controls ---------- */
+document.getElementById("next").onclick=()=>step(1);
+document.getElementById("prev").onclick=()=>step(-1);
+document.getElementById("fs").onclick=()=>{try{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}};
+addEventListener("keydown",e=>{if(e.target.isContentEditable)return;if(e.key==="ArrowLeft")step(1);if(e.key==="ArrowRight")step(-1)});
+let sx=null;
+addEventListener("touchstart",e=>{sx=e.target.closest&&e.target.closest("[data-f]")?null:e.touches[0].clientX},{passive:true});
+addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx>0?1:-1);sx=null});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(layout,150)});
+layout();
+}
+
+</script>
+</body>
+</html>
