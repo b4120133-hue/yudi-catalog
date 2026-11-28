@@ -148,6 +148,7 @@ h1,h2,h3{font-family:Bellefair,"Frank Ruhl Libre",serif;font-weight:400;margin:0
 /* ribbon */
 .ribbon{position:fixed;top:50%;right:max(10px,env(safe-area-inset-right));transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;z-index:50;max-height:86vh;overflow-y:auto;scrollbar-width:none}
 .ribbon button{width:38px;height:34px;border:1px solid rgba(201,164,76,.35);background:rgba(40,12,20,.6);color:#e8cf8a;font:500 14px "Frank Ruhl Libre",serif;border-radius:6px;cursor:pointer;transition:.25s;flex:none}
+.ribbon button.st{background:linear-gradient(135deg,#1d7a5c,#0c4433);border:1.5px solid #e0b85a;color:#fff3c8;font-weight:700;box-shadow:0 0 8px rgba(224,184,90,.35)}
 .ribbon button:hover{background:rgba(201,164,76,.25)}
 .ribbon button.on{background:linear-gradient(135deg,#f3dc94,#b48a36);color:#2a0710;border-color:transparent}
 .ribbon button:focus-visible,.bar button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -213,6 +214,7 @@ function makePages(){
   });
   toc.html=`<img class="bg" src="toc.webp" alt=""><ol style="font-size:${Math.min(1,6.5/Math.max(n,1)).toFixed(3)}em">${P.map((p,i)=>`<li data-go="${idx[i]}"><span class="gold" data-t="${i}">${esc(p.title)}</span><i></i><span>${idx[i]+1}</span></li>`).join("")}</ol>${DATA.note?`<p class="note" data-f="note">${esc(DATA.note)}</p>`:""}${SEAL("cn")}`;
   toc.idx=idx;
+  idx.forEach((k,i)=>{if(pages[k])pages[k].start=P[i].title});
   if(pages.length%2===0)pages.push({cls:"img",html:`<img class="bg" src="toc.webp" alt="" style="top:auto;bottom:0;height:150%;object-fit:cover;object-position:bottom">`+SEAL("fl")+`<div class="dream"><h2 class="gold">אתם מדמיינים,<br>אנחנו יוצרים</h2><div class="dl"></div><p>כל רעיון שעולה בדמיון שלכם, גדול או קטן,<br>אנחנו מורידים לקרקע והופכים ליצירה אמיתית.</p></div>`,nonum:1,filler:1});
   pages.push({cls:"img",html:`<img class="bg" src="back.webp" alt="תודה שדפדפתם">${SEAL("bk")}`,nonum:1,seal:"bk"});
 }
@@ -283,7 +285,7 @@ function go(p){
   busy=setInterval(()=>{if(flipped===target){clearInterval(busy);return}setFlip(flipped+(target>flipped?1:-1))},140);
 }
 function ribbonBuild(){
-  ribbon.innerHTML=pages.map((p,i)=>`<button data-p="${i}" aria-label="עמוד ${i+1}">${i===0?"✦":i+1}</button>`).join("");
+  ribbon.innerHTML=pages.map((p,i)=>`<button data-p="${i}"${p.start?` class="st" title="${esc(p.start)}"`:""} aria-label="עמוד ${i+1}${p.start?" · "+esc(p.start):""}">${i===0?"✦":i+1}</button>`).join("");
   ribbon.querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.p));
 }
 
