@@ -143,6 +143,14 @@ h1,h2,h3{font-family:Bellefair,"Frank Ruhl Libre",serif;font-weight:400;margin:0
 .pgtools button.warn{background:#7a1020;color:#fff}
 .pdfbtn{position:fixed;left:max(10px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:50;width:58px;height:66px;border-radius:12px;border:0;cursor:pointer;background:linear-gradient(160deg,#f6e4a4,#c9a44c 55%,#8f6c26);color:#2a0710;font:700 13px "Frank Ruhl Libre",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .pdfbtn b{font-size:20px;line-height:1}
+.pdfmenu{position:fixed;left:max(78px,calc(env(safe-area-inset-left) + 78px));top:50%;transform:translateY(-50%);z-index:60;width:230px;padding:14px;border-radius:14px;background:linear-gradient(160deg,#2a0f18,#150a0d);border:1px solid rgba(201,164,76,.6);box-shadow:0 12px 30px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:8px;font-family:"Frank Ruhl Libre",serif;direction:rtl}
+.pdfmenu[hidden]{display:none}
+.pdfmenu p{margin:0 0 2px;color:#f3dc94;font-size:15px;text-align:center}
+.pdfmenu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:10px;border:1px solid rgba(201,164,76,.45);background:rgba(201,164,76,.08);color:#f3dc94;cursor:pointer;font-family:inherit;text-align:right}
+.pdfmenu button:hover{background:rgba(201,164,76,.22)}
+.pdfmenu button b{font-size:16px;font-weight:700}
+.pdfmenu button small{font-size:12.5px;color:#e6d6b0}
+@media(max-width:600px){.pdfmenu{left:12px;right:12px;width:auto;top:max(72px,calc(env(safe-area-inset-top) + 72px));transform:none}}
 .pdfbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:600px){.pdfbtn{width:44px;height:52px;font-size:11px;top:max(12px,env(safe-area-inset-top));transform:none}.pdfbtn b{font-size:16px}}
 /* ribbon */
@@ -171,6 +179,7 @@ h1,h2,h3{font-family:Bellefair,"Frank Ruhl Libre",serif;font-weight:400;margin:0
   <button id="install" hidden aria-label="התקנה כאפליקציה">💻 התקנה כאפליקציה</button>
 </div>
 <button id="pdf" class="pdfbtn" aria-label="הורדת PDF להדפסה"><b>⬇</b><span>PDF</span></button>
+<div id="pdfmenu" class="pdfmenu" hidden><p>איך להוריד את החוברת?</p><button data-mode="color"><b>חוברת צבעונית</b><small>כל העמודים בצבע, כמו בקטלוג</small></button><button data-mode="bw"><b>שחור־לבן להדפסה</b><small>דפים לבנים, רק התמונות בצבע</small></button></div>
 <div class="tools" id="tools"><button id="add">＋ יצירה חדשה</button><button id="undo">ביטול שינויים</button><button id="save" class="pri">✓ שמירה</button><span id="msg"></span></div>
 <script id="bookdata" type="application/json">{"artist": "יודי", "about": {"lead": "ילד שמאלי במשפחה של ימניים, עם ידיים שלא מפסיקות ליצור.", "body": "נולדתי בשנת 1973, השני מבין תשעה ילדים. מאבי, שלא היה דבר שלא ידע לבנות, ירשתי את אהבת היצירה; מאמי, מעצבת אופנה, את העין.\n\nבכיתה ד׳, כשילד חסר מנוחה כמוני נשלח בדרך כלל אל מחוץ לכיתה, מורה אחד ראה בי משהו אחר ושלח אותי לבנות תערוכת סוכות. שם הכול התחיל.\n\nשנים עבדתי בבנייה, והיצירה חיכתה בצד. אחרי פציעה ושני ניתוחי גב היא פרצה מחדש, והפעם נשארה.\n\nואם יש לכם ילד שיוצר, תנו לזה מקום. זה רק יעשה לו טוב.", "img": "yudi-portrait.jpg"}, "note": "", "products": [{"cat": "פרספקס מודפס בשכבות · גרפיקה אומנותית", "title": "החנוכיה של שלובות", "text": "חנוכיה שנוצרה לבקשת ארגון \"שלובות\", להדלקת נר חנוכה אצל ראש עיריית ירושלים.\nבתוך הקנים שובצו הציורים הצבעוניים שציירו בנות הארגון על קרטון, חתוכים בצורה צורנית, בין שכבות פרספקס מודפס שיוצרות עומק.", "size": "גובה 80 ס״מ", "ed": "יצירה ייחודית בהזמנה", "img": "shl-color-main.jpg", "pal": ["#7a1e2c", "#d9a441", "#f2d68b", "#3b1020"], "galleries": [{"img": ["shl-color-left.jpg", "shl-main.jpg", "shl-lion.jpg", "shl-base.jpg"], "title": "", "story": "ארגון \"שלובות\" מלווה למעלה מ־150 בוגרות עם תסמונת דאון לאורך כל השנה. לקראת הדלקת נר חנוכה אצל ראש עיריית ירושלים, התבקשתי ליצור חנוכיה שתשלב את יצירות הבנות.\nאת הציורים שלהן חתכתי ושילבתי בתוך הקנים, בין שכבות של פרספקס מודפס."}]}, {"cat": "דגם אדריכלי · פרספקס בחיתוך לייזר", "title": "מודל ישיבת בית מאיר", "text": "דגם של ישיבת בית מאיר בברוקלין, שהוזמן כמתנה לתורם.\nבתמונות שקיבלתי בקושי ראו את הבניין, אז חיפשתי ברשת עד שבניתי אותו בקנה מידה מדויק.", "size": "40×40 ס״מ · גובה 10 ס״מ", "ed": "יצירה ייחודית בהזמנה", "img": "ym-main-clean.jpg", "pal": ["#3b1020", "#d9a441", "#f2d68b", "#2a0710"], "galleries": [{"img": ["ym-render.jpg", "ym-sign.jpg", "ym-laser.jpg", "ym-street.jpg"], "title": "מהבניין לדגם", "story": "מצילומי רחוב ואוויר שאספתי, דרך הדמיה, ועד החזיתות שהודפסו על פרספקס ונחתכו בלייזר: כל קשת, כל חלון וכל שורת לבנים."}, {"img": ["ym-garden.jpg", "ym-facade.jpg", "ym-tree.jpg", "ym-bench.jpg"], "title": "פרטי העבודה", "story": "מאות חלקים קטנים, וכל אחד מהם הודבק ודויק ביד. מאחוריהם שעות של חשיבה ותכנון של כל פרט, כדי שהחלקים ייפגשו בדיוק ואף צד לא יפריע לצד אחר.\nהגינה נבנתה פריט אחר פריט: עצים, ספסלים, פנסים ושבילי אבן, והכול מוגן בתיבת פרספקס על בסיס עץ."}]}, {"cat": "הדפס תלת־ממד · עץ בוצ'ר במהגוני · פרספקס", "title": "נרתיק למגילת אסתר\nמגדל המים", "text": "נרתיק למגילת אסתר בדמות מגדל המים, סמל העיר נתיבות.\nנוצר לבקשת המועצה הדתית, כמתנה לראש העיר בחגיגות 70 שנה לעיר ו־70 שנה להולדתו.", "size": "גובה 80 ס״מ · 32×32 ס״מ", "ed": "יצירה ייחודית בהזמנה", "img": "mt-main.jpg", "pal": ["#3b1020", "#d9a441", "#f2d68b", "#2a0710"], "galleries": [{"img": ["mt-render-box.jpg", "mt-tower.jpg", "mt-render.jpg", "mt-workshop.jpg"], "title": "מהרעיון ליצירה", "story": "הכול התחיל בצילום של מגדל המים. ממנו בניתי הדמיה של הנרתיק, ובהמשך, לבקשת המועצה, גם הדמיה של ארגז עץ שבתוכו יעמוד.\nמשם, מההדמיה אל השולחן בסדנה, ועד היצירה המוגמרת."}, {"img": ["mt-ring.jpg", "mt-top.jpg", "mt-hinge.jpg", "mt-side.jpg"], "title": "פרטי העבודה", "story": "הנרתיק מודפס בתלת־ממד. הארגז בנוי מעץ בוצ'ר צבוע במהגוני, עם פרספקס שקוף בדלת ובדפנות, פינות וצירים מוזהבים.\nבתוך הארגז, מחזיקים מלמעלה ומלמטה תופסים את המגילה כך שלא תזוז."}], "layout": "tall"}, {"title": "רבי ישעיה ברבי משה", "cat": "דגם מוקטן · ציון רבי ישעיה מקרעסטיר", "text": "דגם מוקטן של ציון רבי ישעיה ברבי משה מקרעסטיר, בגודל שנכנס בכף היד.\nהוזמן כמתנה לאדם שמחובר למקום בכל ליבו, ובעיניי זו אחת היצירות היפות שעשיתי.", "size": "18×23 ס״מ · גובה כ־11 ס״מ", "ed": "יצירה ייחודית בהזמנה", "img": "ry-main.jpg", "pal": ["#16302a", "#d9a441", "#f2d68b", "#0b1a16"], "galleries": [{"img": ["ry-stone.jpg", "ry-place.jpg", "ry-build.jpg", "ry-close.jpg"], "title": "מהציון לדגם", "story": "העבודה העיקרית הייתה לאסוף תמונות של הציון מכל הזוויות ולגזור מהן את המידות האמיתיות, לפי האנשים שעומדים ליד ולפי כל פרט מוכר.\nשעות רבות של חיפוש והתאמה, ורק אחר כך המידול. התוצאה נאמנה למקור עד הכתובות שעל המצבות."}, {"img": ["ry-hand.jpg", "ry-top.jpg", "ry-side.jpg", "ry-stones.jpg"], "title": "פרטי העבודה", "story": "המצבות, קירות האבן, הגג והפתקים שבתוך הציון, כולם מוקטנים ומדויקים.\nהדגם יושב על בסיס עץ עם מסגרת זהב, ומוגן בתיבת פרספקס."}]}, {"cat": "ארון תצוגה מואר · עץ בצביעה אומנותית", "title": "ארון לספר הזוהר", "text": "ארון שנבנה במידה מדויקת לספר זוהר ייחודי בכריכת עור, עם דלתות, תאורה נסתרת ומקום לשלט הקדשה לתורמים.\nמניחים אותו על השולחן, והוא הופך לוויטרינה קטנה ומכובדת לספר.", "size": "נבנה לפי מידות הספר", "ed": "סדרה בהזמנה", "img": "zh-main.jpg", "pal": ["#3a1a10", "#d9a441", "#f2d68b", "#1e0c07"], "galleries": [{"img": ["zh-boxes.jpg", "zh-frames.jpg", "zh-stain.jpg", "zh-top.jpg"], "title": "מהלוח לארון", "story": "סדרה שלמה של ארונות, כולם נבנו ממידה מדויקת של הספר.\nכל ארון עבר צביעה אומנותית בגוון עץ עמוק, ופסי זהב שובצו לאורך הדפנות."}, {"img": ["zh-lit.jpg", "zh-plaque.jpg", "zh-side.jpg", "zh-side2.jpg"], "title": "פרטי העבודה", "story": "תאורה נעלמת מאירה את הספר מבפנים, והמעמד המוזהב מחזיק אותו פתוח לעין.\nבתחתית שמור מקום לשלט הקדשה לתורמים, כך שכל ארון נושא את שם מי שהקדיש אותו."}]}, {"cat": "דגם ציון בהדפסת תלת־ממד · ארגז עץ בצביעה אומנותית", "title": "רבי לוי יצחק מברדיצ'וב", "text": "נכדיו וניניו של רבי לוי יצחק מברדיצ'וב ביקשו להעניק מתנה: ספר \"קדושת לוי\", ולצידו דגם של הציון שלו.\nהספר והציון יושבים יחד על ארגז עץ אחד, כיצירה שלמה.", "size": "ספר ודגם ציון על בסיס עץ", "ed": "יצירה ייחודית בהזמנה", "img": "ly-main.jpg", "pal": ["#2e1a10", "#d9a441", "#f2d68b", "#170c06"], "galleries": [{"img": ["ly-hand.jpg", "ly-compare.jpg", "ly-close.jpg", "ly-close2.jpg"], "title": "מהמציאות לדגם", "story": "את הציון מידלנו מתמונה ברשת, הדפסנו בתלת־ממד וצבענו.\nכשמניחים את הדגם מול התמונה המקורית רואים כמה הוא מדויק: הקשתות, הגדר, הלבנים והדלת."}, {"img": ["ly-angle.jpg", "ly-front.jpg", "ly-side.jpg", "ly-book.jpg"], "title": "פרטי העבודה", "story": "סביב הציון הוספנו ספסל, פנס תאורה, עץ וצמחייה.\nמתחתיו ארגז עץ בצביעה אומנותית, עם מקום לספר ושלט הקדשה מוזהב."}]}, {"cat": "קיר תצוגה לאירוע · עיצוב וביצוע בשטח", "title": "קיר יין בפולין", "text": "יצאתי לפולין למסע בקברי צדיקים. בדרך למטוס התקשר אליי אחד הלקוחות: יש לו שבת מיוחדת בפולין, והוא רוצה להפתיע עם קיר יין.\nבלי כלי עבודה ובלי חומרים, התחלתי הכול מאפס, מהרעיון ועד הביצוע.", "size": "נבנה בשטח, בפולין", "ed": "פרויקט חד־פעמי לאירוע", "img": "wn-main.jpg", "pal": ["#2b2418", "#d9a441", "#f2d68b", "#14100a"], "galleries": [{"img": ["wn-holes.jpg", "wn-shelf.jpg", "wn-table.jpg", "wn-hall.jpg"], "title": "מאפס בארץ זרה", "story": "כל מה שהשתמשתי בו נקנה בפולין, בכל חנות אפשרית. את טבעות הזהב לבקבוקים יצרתי בעצמי מחלקי אינסטלציה של מיזוג, וצבעתי בזהב.\nקומבינה על קומבינה, וחשיבה מחוץ לקופסה, הפכו חומרים פשוטים לקיר מפואר."}, {"img": ["wn-full.jpg", "wn-bottles.jpg", "wn-left.jpg", "wn-sign.jpg"], "title": "פרטי העבודה", "story": "במרכז הקיר עשרים וארבעה בקבוקי יין בטבעות זהב, ומשני צדיו מדפי משקאות.\nכיתובי \"שבת שלום ומבורך\", \"לחיים טובים ולשלום\" ו\"לכבוד שבת קודש\" חתוכים באותיות שחורות עם קו זהב."}]}, {"cat": "חדר יין מלא · עץ, פרספקס זהב וחריטה מוארת", "title": "חדר יין בסוכה", "text": "פרויקט מטורף: חדר יין שלם, כולל התקרה, שנבנה בתוך סוכה מחוץ לבית.\nעבודה סיזיפית בלוח זמנים קצר מאוד, והתוצאה היא חדר יין שנראה כמו מיליון דולר.", "size": "חדר שלם בתוך סוכה", "ed": "פרויקט בהזמנה", "img": "sk-main.jpg", "pal": ["#3a2214", "#d9a441", "#f2d68b", "#1b0f08"], "galleries": [{"img": ["sk-table.jpg", "sk-wall.jpg", "sk-wall2.jpg", "sk-bar.jpg"], "title": "חדר בתוך סוכה", "story": "בנינו את החדר מאפס וציפינו אותו כולו: עץ בוצ'ר, צביעה אומנותית בגימור שיש לבן־זהב ופסי פרספקס זהב בחיתוך.\nהדלתות עשויות פרספקס שמדמה זכוכית, עם חריטה מוארת."}, {"img": ["sk-cigar.jpg", "sk-ceiling.jpg", "sk-corner.jpg", "sk-door.jpg"], "title": "פרטי העבודה", "story": "יש בחדר הכול: מתלי יין מעץ, מקרר יין, ויטרינה מוארת לכוסות ומדפי משקאות.\nובמרכז הקיר, בין עמודי הזהב המוארים, יש גם פינה לסיגרים."}], "layout": "tall"}, {"cat": "ארון קודש · PVC מוקצף מודפס ופרספקס", "title": "העתקת ארון קודש מהבית", "layout": "tall", "text": "לקוח ביקש שלאורחים שמגיעים מאמריקה לארץ יחכה כאן אותו ארון קודש שיש להם בבית.\nכל מה שהיה בידי זה סרטון קצר ותמונה אחת, ומהם הייתי צריך ללמוד את הארון כולו.", "size": "העתק נאמן של ארון מאמריקה", "ed": "יצירה ייחודית בהזמנה", "img": "ak-main.jpg", "pal": ["#2a2620", "#d9a441", "#f2d68b", "#141210"], "galleries": [{"img": ["ak-usa.jpg", "ak-shop2.jpg", "ak-vid1.jpg", "ak-vid2.jpg"], "title": "מאמריקה לארץ", "story": "מהסרטון ומהתמונה למדתי כל פרט: האבנים הבולטות, המסגרת האפורה סביב הפתח והכיתוב \"ואהבת לרעך כמוך\" בראש הארון.\nהמקור באמריקה עשוי עץ, וכאן שחזרנו אותו אחד לאחד בחומרים זולים."}, {"img": ["ak-event.jpg", "ak-sign.jpg", "ak-shop.jpg", "ak-front.jpg"], "title": "פרטי העבודה", "story": "הארון כולו עשוי PVC מוקצף עם הדפסה שמדמה את העץ של המקור, והאותיות הן פרספקס שחור.\nבארץ הוא קיבל פרוכת לבנה עם כתר זהב, ולאורחים חיכה בדיוק הארון שהם מכירים מהבית."}]}]}</script>
 <script>
@@ -359,74 +368,101 @@ function loadImage(src){return imgCache[src]||(imgCache[src]=new Promise((res,re
 function svgImage(svg){return loadImage("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg))}
 function cover(ctx,im,x,y,w,h){const s=Math.max(w/im.width,h/im.height),sw=w/s,sh=h/s;ctx.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h)}
 function wrap(ctx,text,maxW){const out=[];String(text||"").split("\n").forEach(par=>{if(!par.trim()){out.push("");return}let line="";par.split(/\s+/).forEach(w=>{const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t});if(line)out.push(line)});return out}
-function goldFill(ctx,y,size){const g=ctx.createLinearGradient(0,y-size*.85,0,y+size*.15);g.addColorStop(0,"#fff6cf");g.addColorStop(.4,"#f2d47a");g.addColorStop(.7,"#c8953a");g.addColorStop(1,"#ffe6a0");return g}
-function shadow(ctx,b){ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=b;ctx.shadowOffsetY=b/4}
+function goldFill(ctx,y,size){if(BW)return "#111";const g=ctx.createLinearGradient(0,y-size*.85,0,y+size*.15);g.addColorStop(0,"#fff6cf");g.addColorStop(.4,"#f2d47a");g.addColorStop(.7,"#c8953a");g.addColorStop(1,"#ffe6a0");return g}
+function shadow(ctx,b){if(BW){ctx.shadowBlur=0;ctx.shadowColor="transparent";return}ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=b;ctx.shadowOffsetY=b/4}
 function textBlock(ctx,lines,x,y,lh,align){ctx.textAlign=align;lines.forEach(l=>{if(l===""){y+=lh*.45;return}ctx.fillText(l,x,y);y+=lh});return y}
+let BW=false;
+const K=c=>BW?(c==="#efe3c8"?"#2a2a2a":"#111"):c;
+function frameLine(ctx,x,y,w,h){if(!BW)return;ctx.save();ctx.shadowBlur=0;ctx.strokeStyle="#000";ctx.lineWidth=3;ctx.strokeRect(x,y,w,h);ctx.restore()}
 async function drawPage(i){
+  const keepColor=BW&&(i===0||i===pages.length-1);const wasBW=BW;if(keepColor)BW=false;try{
   const c=document.createElement("canvas");c.width=CW;c.height=CH;const ctx=c.getContext("2d");ctx.direction="rtl";
   const p=pages[i];const bgm=p.html.match(/class="bg" src="([^"]+)"/);ctx.fillStyle="#0b1a15";ctx.fillRect(0,0,CW,CH);
-  if(bgm)cover(ctx,await loadImage(bgm[1]),0,0,CW,CH);
+  if(BW){ctx.fillStyle="#fff";ctx.fillRect(0,0,CW,CH);ctx.strokeStyle="#000";ctx.lineWidth=2;ctx.strokeRect(CW*.04,CH*.03,CW*.92,CH*.94);ctx.lineWidth=1;ctx.strokeRect(CW*.05,CH*.037,CW*.9,CH*.926)}else if(bgm)cover(ctx,await loadImage(bgm[1]),0,0,CW,CH);
+  const HEAD=t=>{ctx.font=`700 ${EM*2.2}px Bellefair, "Frank Ruhl Libre", serif`;ctx.fillStyle="#111";ctx.textAlign="center";ctx.fillText(t,CW/2,CH*.12)};
   const F=(w,s)=>`${w} ${s}px "Frank Ruhl Libre", serif`;
   if(p.cls.includes("about")){
-    const ab=DATA.about,u=safeUrl(ab.img);
-    if(u){const fw=CW*.205,fh=CH*.178,cx=CW*(.0905+.1025),cy=CH*(.174+.089);ctx.save();ctx.translate(cx,cy);ctx.rotate(-6*Math.PI/180);ctx.beginPath();ctx.rect(-fw/2,-fh/2,fw,fh);ctx.clip();cover(ctx,await loadImage(u),-fw/2,-fh/2,fw,fh);ctx.restore()}
+    const ab=DATA.about,u=safeUrl(ab.img);if(BW)HEAD("קצת עליי");
+    if(u){const fw=CW*.205,fh=CH*.178,cx=CW*(.0905+.1025),cy=CH*(.174+.089);ctx.save();ctx.translate(cx,cy);ctx.rotate(-6*Math.PI/180);ctx.beginPath();ctx.rect(-fw/2,-fh/2,fw,fh);ctx.clip();cover(ctx,await loadImage(u),-fw/2,-fh/2,fw,fh);frameLine(ctx,-fw/2,-fh/2,fw,fh);ctx.restore()}
     const R=CW*.9,mw=CW*.8;let y=CH*.39+EM*1.3;
-    shadow(ctx,8);ctx.font=F(700,EM*1.3);ctx.fillStyle="#f0d68a";y=textBlock(ctx,wrap(ctx,ab.lead,mw),R,y,EM*1.7,"right")+EM*.5;
-    ctx.font=F(300,EM*.98);ctx.fillStyle="#efe3c8";y=textBlock(ctx,wrap(ctx,ab.body,mw),R,y,EM*1.57,"right")+EM*.6;
-    ctx.font=F(700,EM*1.9);ctx.fillStyle="#f0d68a";ctx.textAlign="left";ctx.fillText(DATA.artist||"",CW*.1,Math.min(y+EM*1.2,CH*.9));
+    shadow(ctx,8);ctx.font=F(700,EM*1.3);ctx.fillStyle=K("#f0d68a");y=textBlock(ctx,wrap(ctx,ab.lead,mw),R,y,EM*1.7,"right")+EM*.5;
+    ctx.font=F(300,EM*.98);ctx.fillStyle=K("#efe3c8");y=textBlock(ctx,wrap(ctx,ab.body,mw),R,y,EM*1.57,"right")+EM*.6;
+    ctx.font=F(700,EM*1.9);ctx.fillStyle=K("#f0d68a");ctx.textAlign="left";ctx.fillText(DATA.artist||"",CW*.1,Math.min(y+EM*1.2,CH*.9));
   }else if(p.cls.includes("tc")){
-    const n=DATA.products.length,sc=Math.min(1,6.5/Math.max(n,1)),R=CW*.87,L=CW*.13;let y=CH*.31+EM*1.6*sc;
+    if(BW)HEAD("היצירות");const n=DATA.products.length,sc=Math.min(1,6.5/Math.max(n,1)),R=CW*.87,L=CW*.13;let y=CH*.31+EM*1.6*sc;
     DATA.products.forEach((pr,k)=>{shadow(ctx,6);ctx.font=F(700,EM*1.35*sc);const tw=ctx.measureText(pr.title).width;ctx.fillStyle=goldFill(ctx,y,EM*1.35*sc);ctx.textAlign="right";ctx.fillText(pr.title,R,y);
-      ctx.font=F(400,EM*1.05*sc);ctx.fillStyle="#e6c165";ctx.textAlign="left";const ns=String((p.idx?p.idx[k]:FIRST+k)+1);ctx.fillText(ns,L,y);const nw=ctx.measureText(ns).width;
-      ctx.shadowBlur=0;ctx.strokeStyle="rgba(201,164,76,.7)";ctx.setLineDash([2,6]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L+nw+EM*.4,y);ctx.lineTo(R-tw-EM*.4,y);ctx.stroke();ctx.setLineDash([]);
+      ctx.font=F(400,EM*1.05*sc);ctx.fillStyle=K("#e6c165");ctx.textAlign="left";const ns=String((p.idx?p.idx[k]:FIRST+k)+1);ctx.fillText(ns,L,y);const nw=ctx.measureText(ns).width;
+      ctx.shadowBlur=0;ctx.strokeStyle=BW?"#777":"rgba(201,164,76,.7)";ctx.setLineDash([2,6]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L+nw+EM*.4,y);ctx.lineTo(R-tw-EM*.4,y);ctx.stroke();ctx.setLineDash([]);
       y+=EM*2.35*sc});
   }else if(p.cls.includes("prod")){
     const k=p.pi,pr=DATA.products[k],u=safeUrl(pr.img);
     const T=p.tall,fx=T?CW*.471:CW*.155,fy=T?CH*.133:CH*.131,fw=T?CW*.405:CW*.69,fh=T?CH*.626:CH*.388;
-    cover(ctx,u?await loadImage(u):await svgImage(art(pr,k)),fx,fy,fw,fh);
+    cover(ctx,u?await loadImage(u):await svgImage(art(pr,k)),fx,fy,fw,fh);frameLine(ctx,fx,fy,fw,fh);
     const X=T?CW*.235:CW/2,mw=T?CW*.33:CW*.68,ts=T?1.65:2.05;let y=(T?CH*.27:CH*.63)+EM*ts;
     shadow(ctx,8);ctx.font=F(700,EM*ts);ctx.fillStyle=goldFill(ctx,y,EM*ts);y=textBlock(ctx,wrap(ctx,pr.title,mw),X,y,EM*ts*1.12,"center");
-    ctx.font=F(400,EM*.8);ctx.fillStyle="#d9b866";y=textBlock(ctx,wrap(ctx,pr.cat||"",mw),X,y+EM*.1,EM*1.3,"center")+EM*.2;
-    ctx.font=F(300,EM*.86);ctx.fillStyle="#efe3c8";y=textBlock(ctx,wrap(ctx,pr.text,mw),X,y,EM*1.35,"center");
-    ctx.font=F(400,EM*.74);ctx.fillStyle="#d9b866";ctx.textAlign="center";if(T){ctx.fillText(pr.size||"",X,CH*.86);ctx.fillText(pr.ed||"",X,CH*.89)}else ctx.fillText(`${pr.size||""}   ✦   ${pr.ed||""}`,X,CH*.915);
+    ctx.font=F(400,EM*.8);ctx.fillStyle=K("#d9b866");y=textBlock(ctx,wrap(ctx,pr.cat||"",mw),X,y+EM*.1,EM*1.3,"center")+EM*.2;
+    ctx.font=F(300,EM*.86);ctx.fillStyle=K("#efe3c8");y=textBlock(ctx,wrap(ctx,pr.text,mw),X,y,EM*1.35,"center");
+    ctx.font=F(400,EM*.74);ctx.fillStyle=K("#d9b866");ctx.textAlign="center";if(T){ctx.fillText(pr.size||"",X,CH*.86);ctx.fillText(pr.ed||"",X,CH*.89)}else ctx.fillText(`${pr.size||""}   ✦   ${pr.ed||""}`,X,CH*.915);
   }
   else if(p.kind==="gal"){
     const pr=DATA.products[p.pi],gg=pr.galleries[p.gi],g=gg.img||[];
-    for(let k=0;k<GF.length;k++){const u=safeUrl(g[k]);if(!u)continue;const f=GF[k];cover(ctx,await loadImage(u),CW*f[0]/100,CH*f[1]/100,CW*f[2]/100,CH*f[3]/100)}
+    for(let k=0;k<GF.length;k++){const u=safeUrl(g[k]);if(!u)continue;const f=GF[k];cover(ctx,await loadImage(u),CW*f[0]/100,CH*f[1]/100,CW*f[2]/100,CH*f[3]/100);frameLine(ctx,CW*f[0]/100,CH*f[1]/100,CW*f[2]/100,CH*f[3]/100)}
     const X=CW/2,mw=CW*.7;let y=CH*GT/100+EM*1.6;
     shadow(ctx,8);ctx.font=F(700,EM*1.5);ctx.fillStyle=goldFill(ctx,y,EM*1.5);ctx.textAlign="center";ctx.fillText(gg.title||pr.title,X,y);y+=EM*1.2;
-    ctx.font=F(300,EM*.86);ctx.fillStyle="#efe3c8";textBlock(ctx,wrap(ctx,gg.story||"",mw),X,y+EM*.3,EM*1.4,"center");
+    ctx.font=F(300,EM*.86);ctx.fillStyle=K("#efe3c8");textBlock(ctx,wrap(ctx,gg.story||"",mw),X,y+EM*.3,EM*1.4,"center");
   }
-  if(p.seal){const S=SEALS[p.seal],sl=await loadImage("seal.webp"),sw=CW*S[2]/100;ctx.save();ctx.translate(CW*S[0]/100+sw/2,CH*S[1]/100+sw/2);ctx.rotate(S[3]*Math.PI/180);ctx.shadowColor="rgba(0,0,0,.65)";ctx.shadowBlur=14;ctx.shadowOffsetY=6;ctx.drawImage(sl,-sw/2,-sw/2,sw,sw);ctx.restore()}
-  if(!p.nonum){ctx.shadowBlur=4;ctx.font=F(400,EM*.72);ctx.fillStyle="#e6c165";ctx.textAlign="center";ctx.fillText(`—  ${i+1}  —`,CW/2,CH*.975)}
+  if(p.seal){const S=SEALS[p.seal],sl=await loadImage("seal.webp"),sw=CW*S[2]/100;ctx.save();ctx.translate(CW*S[0]/100+sw/2,CH*S[1]/100+sw/2);ctx.rotate(S[3]*Math.PI/180);if(BW)ctx.filter="grayscale(1)";ctx.shadowColor="rgba(0,0,0,.65)";ctx.shadowBlur=14;ctx.shadowOffsetY=6;ctx.drawImage(sl,-sw/2,-sw/2,sw,sw);ctx.restore()}
+  if(!p.nonum){ctx.shadowBlur=BW?0:4;ctx.font=F(400,EM*.72);ctx.fillStyle=K("#e6c165");ctx.textAlign="center";ctx.fillText(`—  ${i+1}  —`,CW/2,CH*.975)}
   return c;
+  }finally{BW=wasBW}
 }
-function loadJsPDF(){return window.jspdf?Promise.resolve(window.jspdf):new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=()=>res(window.jspdf);s.onerror=rej;document.head.appendChild(s)})}
-const pdfBtn=document.getElementById("pdf"),pdfLbl=pdfBtn.querySelector("span");
-let pdfBlob=null;
-pdfBtn.onclick=async()=>{
+/* small built-in PDF writer: one full-page JPEG per page, works offline */
+async function buildPdf(jpegs){
+  const W=419.53,H=629.29,enc=new TextEncoder(),parts=[],offs=[];let pos=0;
+  const put=x=>{const u=typeof x==="string"?enc.encode(x):x;parts.push(u);pos+=u.length};
+  const n=jpegs.length,obj=k=>{offs[k]=pos;put(`${k} 0 obj\n`)};
+  put("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  obj(1);put("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  obj(2);put(`<< /Type /Pages /Count ${n} /Kids [${jpegs.map((_,k)=>`${3+k*3} 0 R`).join(" ")}] >>\nendobj\n`);
+  jpegs.forEach((j,k)=>{const pg=3+k*3,ct=pg+1,im=pg+2,cs=`q ${W} 0 0 ${H} 0 0 cm /I Do Q`;
+    obj(pg);put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /I ${im} 0 R >> >> /Contents ${ct} 0 R >>\nendobj\n`);
+    obj(ct);put(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream\nendobj\n`);
+    obj(im);put(`<< /Type /XObject /Subtype /Image /Width ${j.w} /Height ${j.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.data.length} >>\nstream\n`);put(j.data);put("\nendstream\nendobj\n")});
+  const total=3+n*3,xref=pos;let x=`xref\n0 ${total}\n0000000000 65535 f \n`;for(let k=1;k<total;k++)x+=String(offs[k]).padStart(10,"0")+" 00000 n \n";
+  put(x+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts,{type:"application/pdf"});
+}
+const pdfBtn=document.getElementById("pdf"),pdfLbl=pdfBtn.querySelector("span"),pdfMenu=document.getElementById("pdfmenu");
+let pdfBlob=null,pdfName="";
+pdfBtn.onclick=()=>{
   if(pdfBtn.dataset.busy)return;
   if(pdfBlob&&pdfBtn.dataset.ready){return savePdf()}
-  pdfBtn.dataset.busy=1;pdfLbl.textContent="מכין…";
-  try{
-    await Promise.all(["700 40px \"Frank Ruhl Libre\"","300 40px \"Frank Ruhl Libre\"","400 40px \"Frank Ruhl Libre\""].map(f=>document.fonts.load(f,"אב")));
-    const {jsPDF}=await loadJsPDF();
-    const doc=new jsPDF({unit:"mm",format:[148,222],compress:true});
-    for(let i=0;i<pages.length;i++){
-      if(pages[i].filler)continue;
-      pdfLbl.textContent=`${i+1}/${pages.length}`;
-      const c=await drawPage(i);if(i>0)doc.addPage([148,222]);
-      doc.addImage(c.toDataURL("image/jpeg",.9),"JPEG",0,0,148,222);
-    }
-    pdfBlob=doc.output("blob");pdfBtn.dataset.ready=1;pdfLbl.textContent="הורדה";
-    await savePdf();
-  }catch(e){pdfLbl.textContent="שגיאה"}
-  delete pdfBtn.dataset.busy;
+  pdfMenu.hidden=!pdfMenu.hidden;
 };
+document.addEventListener("click",e=>{if(!pdfMenu.hidden&&!pdfMenu.contains(e.target)&&e.target!==pdfBtn&&!pdfBtn.contains(e.target))pdfMenu.hidden=true});
+pdfMenu.querySelectorAll("button[data-mode]").forEach(b=>b.onclick=()=>{pdfMenu.hidden=true;makePdf(b.dataset.mode==="bw")});
+async function makePdf(bw){
+  pdfBtn.dataset.busy=1;pdfLbl.textContent="מכין…";BW=bw;
+  pdfName=bw?"קטלוג האומנות של יודי - שחור לבן.pdf":"קטלוג האומנות של יודי - צבעוני.pdf";
+  try{
+    await Promise.all(["700 40px \"Frank Ruhl Libre\"","300 40px \"Frank Ruhl Libre\"","400 40px \"Frank Ruhl Libre\"","400 40px Bellefair"].map(f=>document.fonts.load(f,"אב")));
+    const list=pages.map((p,i)=>i).filter(i=>!pages[i].filler),jpegs=[];
+    for(let k=0;k<list.length;k++){
+      pdfLbl.textContent=`${k+1}/${list.length}`;
+      const c=await drawPage(list[k]);
+      const bl=await new Promise(r=>c.toBlob(r,"image/jpeg",.88));
+      jpegs.push({w:c.width,h:c.height,data:new Uint8Array(await bl.arrayBuffer())});
+      c.width=c.height=1;
+    }
+    pdfBlob=await buildPdf(jpegs);pdfBtn.dataset.ready=1;pdfLbl.textContent="הורדה";
+    await savePdf();
+  }catch(e){console.error(e);pdfLbl.textContent="שגיאה"}
+  BW=false;delete pdfBtn.dataset.busy;
+}
 async function savePdf(){
   const dl=caps.downloads;
-  if(!dl){try{const u=URL.createObjectURL(pdfBlob),a=document.createElement("a");a.href=u;a.download="קטלוג האומנות של יודי.pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);pdfLbl.textContent="PDF";delete pdfBtn.dataset.ready;pdfBlob=null}catch(e){pdfLbl.textContent="שגיאה"}return}
-  try{await dl.save({filename:"קטלוג האומנות של יודי.pdf",data:pdfBlob});pdfLbl.textContent="PDF";delete pdfBtn.dataset.ready;pdfBlob=null}
+  if(!dl){try{const u=URL.createObjectURL(pdfBlob),a=document.createElement("a");a.href=u;a.download=pdfName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);pdfLbl.textContent="PDF";delete pdfBtn.dataset.ready;pdfBlob=null}catch(e){pdfLbl.textContent="שגיאה"}return}
+  try{await dl.save({filename:pdfName,data:pdfBlob});pdfLbl.textContent="PDF";delete pdfBtn.dataset.ready;pdfBlob=null}
   catch(e){pdfLbl.textContent=e&&e.code==="declined"?"PDF":"הורדה"; if(e&&e.code==="declined"){delete pdfBtn.dataset.ready;pdfBlob=null}}
 }
 
