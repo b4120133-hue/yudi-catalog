@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="קטלוג יודי">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>@font-face{font-family:'Bellefair';font-style:normal;font-weight:400;font-display:swap;src:url(bellefair-he.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}@font-face{font-family:'Bellefair';font-style:normal;font-weight:400;font-display:swap;src:url(bellefair-la.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:300 900;font-display:swap;src:url(frank-he.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}@font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:300 900;font-display:swap;src:url(frank-la.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
 <style>
 /* VOICE: a collector's art monograph, quiet, formal, gilded.
    IDEA: a real hardbound book lying open on a dark velvet table; pages turn.
@@ -121,6 +121,7 @@ h1,h2,h3{font-family:Bellefair,"Frank Ruhl Libre",serif;font-weight:400;margin:0
 .edit .ptr{outline:2px dashed #f3dc94}
 .txt{white-space:pre-line}
 .abt .body{font:300 .9em/1.45 "Frank Ruhl Libre",serif;margin:0;color:#efe3c8;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.dream{position:absolute;left:8%;right:8%;top:58%;text-align:center;z-index:4}.dream h2{font-size:2.3em;line-height:1.15}.dream .dl{width:55%;height:1px;margin:.7em auto;background:linear-gradient(90deg,transparent,#d9a441,transparent)}.dream p{color:#f2e6c4;font:300 1em/1.6 "Frank Ruhl Libre",serif;margin:0;text-shadow:0 2px 4px #000}
 .seal{position:absolute;height:auto;pointer-events:none;z-index:3;filter:drop-shadow(0 6px 10px rgba(0,0,0,.65))}
 .prod.tall .pic{left:47.1%;top:13.3%;width:40.5%;height:62.6%}
 .prod.tall .meta{top:27%;left:6%;right:59%;bottom:9%}
@@ -193,7 +194,7 @@ let pages=[];
 const FIRST=3; // index of first artwork page
 const GT=62; // top of the story text on the gallery page, %
 const GF=[[12.4,12.7,22.9,19.7],[9.4,39.5,28.6,13.2],[47.6,13.5,16.4,37.0],[74.1,13.5,16.7,37.0]]; // gallery frames [left,top,width,height] in % of page
-const SEALS={prod:[6,39,21,-10],prodT:[34.5,70,17,-10],cv:[41.5,62,17,0],bk:[41.5,58,17,0],cn:[4,85.5,11,-8]};
+const SEALS={prod:[6,39,21,-10],prodT:[34.5,70,17,-10],cv:[41.5,62,17,0],bk:[41.5,58,17,0],cn:[4,85.5,11,-8],fl:[30,16,40,-8]};
 const SEAL=k=>`<img class="seal" src="seal.webp" alt="" style="left:${SEALS[k][0]}%;top:${SEALS[k][1]}%;width:${SEALS[k][2]}%;transform:rotate(${SEALS[k][3]}deg)">`;
 function makePages(){
   const P=DATA.products,ab=DATA.about,n=P.length,idx=[];
@@ -212,7 +213,7 @@ function makePages(){
   });
   toc.html=`<img class="bg" src="toc.webp" alt=""><ol style="font-size:${Math.min(1,6.5/Math.max(n,1)).toFixed(3)}em">${P.map((p,i)=>`<li data-go="${idx[i]}"><span class="gold" data-t="${i}">${esc(p.title)}</span><i></i><span>${idx[i]+1}</span></li>`).join("")}</ol>${DATA.note?`<p class="note" data-f="note">${esc(DATA.note)}</p>`:""}${SEAL("cn")}`;
   toc.idx=idx;
-  if(pages.length%2===0)pages.push({cls:"img",html:`<img class="bg" src="toc.webp" alt="" style="object-position:bottom">`,nonum:1,filler:1});
+  if(pages.length%2===0)pages.push({cls:"img",html:`<img class="bg" src="toc.webp" alt="" style="top:auto;bottom:0;height:150%;object-fit:cover;object-position:bottom">`+SEAL("fl")+`<div class="dream"><h2 class="gold">אתם מדמיינים,<br>אנחנו יוצרים</h2><div class="dl"></div><p>כל רעיון שעולה בדמיון שלכם, גדול או קטן,<br>אנחנו מורידים לקרקע והופכים ליצירה אמיתית.</p></div>`,nonum:1,filler:1});
   pages.push({cls:"img",html:`<img class="bg" src="back.webp" alt="תודה שדפדפתם">${SEAL("bk")}`,nonum:1,seal:"bk"});
 }
 const prodPage=i=>pages.findIndex(x=>x.kind==="prod"&&x.pi===i);
