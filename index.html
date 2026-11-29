@@ -124,6 +124,11 @@ h1,h2,h3{font-family:Bellefair,"Frank Ruhl Libre",serif;font-weight:400;margin:0
 .abt .body{font:300 .9em/1.45 "Frank Ruhl Libre",serif;margin:0;color:#efe3c8;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .dream{position:absolute;left:8%;right:8%;top:58%;text-align:center;z-index:4}.dream h2{font-size:2.3em;line-height:1.15}.dream .dl{width:55%;height:1px;margin:.7em auto;background:linear-gradient(90deg,transparent,#d9a441,transparent)}.dream p{color:#f2e6c4;font:300 1em/1.6 "Frank Ruhl Libre",serif;margin:0;text-shadow:0 2px 4px #000}
 .prod:not(.tall) .meta h3.long{font-size:1.55em}
+#loader{position:fixed;inset:0;z-index:999;background:radial-gradient(ellipse at center,#2a0f18,#120709);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s}
+#loader img{width:110px;animation:lp 1.6s ease-in-out infinite}
+#loader p{color:#f3dc94;font:400 18px "Frank Ruhl Libre",serif;margin:0}
+#loader.out{opacity:0;pointer-events:none}
+@keyframes lp{50%{transform:scale(1.08);filter:brightness(1.2)}}
 .seal{position:absolute;height:auto;pointer-events:none;z-index:3;filter:drop-shadow(0 6px 10px rgba(0,0,0,.65))}
 .prod.tall .pic{left:47.1%;top:13.3%;width:40.5%;height:62.6%}
 .prod.tall .meta{top:27%;left:6%;right:59%;bottom:9%}
@@ -170,6 +175,7 @@ h1,h2,h3{font-family:Bellefair,"Frank Ruhl Libre",serif;font-weight:400;margin:0
 </style>
 </head>
 <body>
+<div id="loader"><img src="seal.webp" alt=""><p>טוען את הקטלוג…</p></div>
 <div class="stage"><div class="book" id="book"></div></div>
 <nav class="ribbon" id="ribbon" aria-label="מספרי עמודים"></nav>
 <div class="bar">
@@ -485,6 +491,18 @@ addEventListener("touchstart",e=>{sx=e.target.closest&&e.target.closest("[data-f
 addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx>0?1:-1);sx=null});
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(layout,150)});
 layout();
+
+/* loading screen: wait for fonts and page backgrounds so nothing shows half-loaded */
+(function(){const L=document.getElementById("loader");if(!L)return;
+  const img=u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=u});
+  const first=["cover2.webp","about.webp","toc.webp","art-plain.webp","tall-plain.webp","plain.webp","frame.png","seal.webp"];
+  const fonts=["400 20px Bellefair","300 20px \"Frank Ruhl Libre\"","400 20px \"Frank Ruhl Libre\"","700 20px \"Frank Ruhl Libre\""].map(f=>document.fonts.load(f,"אב"));
+  const done=()=>{L.classList.add("out");setTimeout(()=>L.remove(),600);
+    const all=[];(DATA.products||[]).forEach(p=>{if(p.img)all.push(p.img);(p.galleries||[]).forEach(g=>(g.img||[]).forEach(u=>u&&all.push(u)))});
+    if(DATA.about&&DATA.about.img)all.push(DATA.about.img);
+    (async()=>{for(const u of all){try{await img(safeUrl(u)||u)}catch(e){}}})()};
+  Promise.race([Promise.all([...fonts,...first.map(img)]),new Promise(r=>setTimeout(r,20000))]).then(()=>document.fonts.ready).then(done,done);
+})();
 }
 
 </script>
